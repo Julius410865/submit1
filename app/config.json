@@ -1,0 +1,17 @@
+{
+ "routes": {
+  "2": {"screen": ["esr_x2_screen", "lanczos"], "other": ["esr_x2_other", "lanczos"]},
+  "4": {"screen": ["svr2:screen", "esr_x4_stock", "lanczos"], "other": ["svr2:other", "esr_x4_stock", "lanczos"]}
+ },
+ "models": {
+  "esr_x2_screen": {"file": "weights/x2_screen_realesrgan.safetensors", "scale": 2, "note": "x2_SCR: Real-ESRGAN x2plus fine-tuned on screen content"},
+  "esr_x2_other": {"file": "weights/x2_other_realesrgan.safetensors", "scale": 2, "note": "x2_SHARED step 10k (EMA): Real-ESRGAN x2plus fine-tuned on AI video + 3D render"},
+  "esr_x4_stock": {"file": "weights_dl/RealESRGAN_x4plus.pth", "scale": 4, "note": "stock Real-ESRGAN x4plus: fast fallback when SeedVR2 does not fit the time budget"},
+  "svr2": {"loras": {"screen": "weights/x4_screen_seedvr2_lora.safetensors", "other": "weights/x4_other_seedvr2_lora.safetensors"},
+           "tile": [576, 1024], "overlap": 96, "max_frames": 121,
+           "note": "SeedVR2-3B one-step + LoRA r32: x4_SCREEN_SVR2 (step 1500) / x4_AIR_SVR2 (step 2000)"}
+ },
+ "seconds_per_frame": {"svr2": 2.0, "esr_x2_screen": 0.3, "esr_x2_other": 0.3, "esr_x4_stock": 0.3, "lanczos": 0.03},
+ "load_seconds": {"svr2": 30, "esr_x2_screen": 5, "esr_x2_other": 5, "esr_x4_stock": 5},
+ "gate_db": 29.0
+}

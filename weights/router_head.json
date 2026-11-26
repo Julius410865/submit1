@@ -1,0 +1,10 @@
+{
+ "classes": [
+  "ai",
+  "render",
+  "screen"
+ ],
+ "features": "clip",
+ "l2": 0.0001,
+ "threshold_screen": 0.5
+}
